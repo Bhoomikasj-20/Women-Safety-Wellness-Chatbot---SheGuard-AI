@@ -126,13 +126,8 @@ To create a safe, supportive digital space where women feel heard, guided, and e
 
 ---
 
-## 📌 Future Improvements
 
-* Advanced conversational intelligence
-* Expanded wellness modules
-* Accessibility enhancements
 
----
 
 ## ❤️ Closing
 
@@ -140,6 +135,6 @@ SheGuard AI is designed to be more than a chatbot — it is a digital helping ha
 
 Stay safe. Stay strong.
 
-[http://127.0.0.1:8000](http://127.0.0.1:8000)
+
 
 
