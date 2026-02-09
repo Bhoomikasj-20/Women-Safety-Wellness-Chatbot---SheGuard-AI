@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheGuard | Your AI Safety Companion</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* Loading Spinner */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 10px 15px;
+            background: var(--light-pink);
+            border-radius: 15px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Simplified Layout for AI-First Experience */
+        .sidebar {
+            display: none;
+        }
+
+        /* Hide sidebar as per request */
+        .main-content {
+            width: 100%;
+        }
+
+        .chat-container {
+            height: calc(100vh - 180px);
+            margin-top: 20px;
+        }
+
+        header {
+            padding: 1.5rem 2rem;
+        }
+
+        /* Defense Animation in Chat */
+        .defense-box {
+            background: var(--light-pink);
+            padding: 15px;
+            border-radius: 20px;
+            margin: 10px 0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .defense-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+
+        .defense-step.active {
+            opacity: 1;
+            color: var(--primary-pink);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Main Content (Full Width) -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header>
+                <div class="header-title">
+                    <h2 id="page-title">SheGuard AI Chat</h2>
+                    <p id="page-subtitle">Your 24/7 intelligent safety companion.</p>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <select id="language-select"
+                        style="padding: 10px; border-radius: 10px; border: 1px solid var(--soft-pink);">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="te">తెలుగు</option>
+                    </select>
+                    <button id="sos-btn" class="sos-btn">
+                        <i class="fas fa-exclamation-triangle"></i> SOS
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat-First Section -->
+            <section id="chat-section" class="content-section">
+                <div class="chat-container">
+                    <div class="chat-box" id="chat-box">
+                        <div class="message bot-message">
+                            Hello! I am <b>SheGuard AI</b>. I'm here to support your safety, mental wellness, and
+                            professional growth.
+                            <br><br>
+                            How are you feeling today? You can tell me anything. 🌸
+                        </div>
+                    </div>
+                    <div id="loading-indicator" class="hidden">
+                        <div class="typing-indicator">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                    <div class="feature-nav" id="feature-nav">
+                        <button class="nav-btn" data-chat="Show me safety tips"><i class="fas fa-shield-heart"></i>
+                            Safety Guidance</button>
+                        <button class="nav-btn" data-chat="I need motivation"><i class="fas fa-bolt"></i> Motivation
+                            Boost</button>
+                        <button class="nav-btn" data-chat="Show me yoga guide"><i class="fas fa-spa"></i> Wellness &
+                            Relaxation</button>
+                        <button class="nav-btn" data-chat="Show me defense tips"><i class="fas fa-user-ninja"></i>
+                            Self-defense Tips</button>
+                        <button class="nav-btn" data-chat="I want confidence"><i class="fas fa-crown"></i> Confidence
+                            Support</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="user-input"
+                            placeholder="Type naturally... (e.g. 'I feel unsafe', 'Show me yoga')">
+                        <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hidden Sections (For functional triggers like Contact Management via Chat) -->
+            <div id="safety-section" class="hidden">
+                <ul id="contacts-list"></ul>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SOS Overlay -->
+    <div id="sos-overlay" class="hidden">
+        <div class="sos-alert-box">
+            <h1>SOS ACTIVE</h1>
+            <p>ALERTING TRUSTED CONTACTS & AUTHORITIES...</p>
+            <div style="margin: 20px 0;">
+                <i class="fas fa-satellite-dish" style="font-size: 3rem; animation: pulse 1s infinite;"></i>
+            </div>
+            <button onclick="stopSOS()">I AM SAFE (STOP)</button>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
